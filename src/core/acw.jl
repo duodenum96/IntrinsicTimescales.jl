@@ -196,7 +196,7 @@ function acw(data, fs; acwtypes=possible_acwtypes, n_lags=nothing, freqlims=noth
             # Defines trial-wise integration window cutoffs, where cutoffs[i] is derived from trial i's zero crossing.
             cutoffs = map(acw0_sample) do x
                 if isfinite(x) 
-                    clamp(floor(Int, x), 1, n_time) 
+                    clamp(floor(Int, x) + 1, 1, n_time) 
                 else 
                     n_time
                 end

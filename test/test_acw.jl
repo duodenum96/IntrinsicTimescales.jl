@@ -344,6 +344,13 @@ using Random
             @test result[2] > result[1]  # AUC should be larger than ACW50
             @test isapprox(result[2], result[3], rtol=1.0)  # AUC should be roughly similar to tau
         end
+
+        @testset "Crossing at lag 1" begin
+            n = 8
+            x = [isodd(i) ? 1.0 : -1.0 for i in 1:n]
+            # ACF starts [1, -(n-1)/n], so the trapezoid area is dt / (2n)
+            @test acw(x, fs, acwtypes=:auc).acw_results ≈ dt / (2n)
+        end
     end
 
     @testset "ACW skip_zero_lag Tests" begin

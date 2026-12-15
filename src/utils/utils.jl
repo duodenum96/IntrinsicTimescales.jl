@@ -359,7 +359,7 @@ function acw_romberg(dt::Real, acf::AbstractArray{S};
     end
 end
 
-function acw_romberg(dt::Real, acf::AbstractArray{S}, cutoffs::AbstractVector{<:Integer};
+function acw_romberg(dt::Real, acf::AbstractArray{S}, cutoffs::AbstractArray{<:Integer};
                      dims::Int=ndims(acf), parallel::Bool=false) where {S <: Real}
     slices = collect.(get_slices(acf, dims=dims))
 
